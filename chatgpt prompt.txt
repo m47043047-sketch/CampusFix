@@ -1,0 +1,125 @@
+CAMPUSFIX PROJECT – REWRITTEN ENGLISH PROMPTS
+================================================
+
+Note:
+The prompts below are professionally rewritten in clear English based on the CampusFix project requests and questions in this conversation. They are organized so they can be copied and reused.
+
+1. PROJECT SETUP
+----------------
+Help me set up my CampusFix University IT Helpdesk System project using Python and Django. Guide me step by step through creating the project, creating the tickets app, setting up a virtual environment, installing the required packages, and organizing the project folders correctly.
+
+2. POSTGRESQL DATABASE CONFIGURATION
+------------------------------------
+Help me configure my Django project to use PostgreSQL instead of SQLite. Explain how to create and connect the campusfix_db database, configure the DATABASES section in settings.py, install the required PostgreSQL driver, and verify that Django is connected successfully.
+
+3. DATABASE MODELS
+------------------
+Create the Category and Ticket Django models for my CampusFix project. The Category model should contain a name field with a maximum length of 100 characters. The Ticket model should contain a title, description, priority, creation date, category, and reporter. Set the priority choices to Low, Medium, and High, with Medium as the default. Configure the required foreign-key relationships and deletion behaviors, add readable __str__ methods, and implement get_absolute_url() using the named ticket_detail URL.
+
+4. DATABASE MIGRATIONS AND ADMIN PANEL
+--------------------------------------
+Guide me through creating and applying Django migrations, creating a superuser, registering the Category and Ticket models in the Django admin panel, and configuring the Ticket admin list display to show the title, priority, category, reporter, and creation date.
+
+5. ADD SAMPLE DATABASE RECORDS
+------------------------------
+Explain how to use the Django admin panel to add at least two categories, three sample tickets, and two normal users named staff1 and student1. Make sure the normal users are not superusers and do not have staff status.
+
+6. DJANGO ORM QUERIES
+---------------------
+Provide two Django ORM queries for my CampusFix project: one to retrieve all tickets with High priority and another to count the tickets belonging to a selected category. Explain how to run these queries in the Django shell and how to document them in queries.txt.
+
+7. PROJECT TEMPLATES AND BASE LAYOUT
+------------------------------------
+Create a project-level templates directory and configure the TEMPLATES setting in settings.py to use it. Build a base.html template with a viewport meta tag, Bootstrap 5, and a CampusFix navigation bar. Make the CampusFix brand link to the ticket list page.
+
+8. TICKET LIST PAGE
+-------------------
+Create a ticket list page using Django's generic ListView. Display tickets from newest to oldest. For each ticket, show its title as a link, priority, category name, reporter username, and creation date in the format d M Y. If there are no tickets, display the message: "No tickets yet."
+
+9. TICKET DETAIL PAGE
+---------------------
+Create a ticket detail page using Django's generic DetailView. Display all relevant ticket fields and provide a link that takes the user back to the ticket list page. Use the URL pattern tickets/<int:pk>/ and assign an appropriate URL name.
+
+10. URL CONFIGURATION
+---------------------
+Configure named URL patterns for all ticket pages. Include the tickets app URLs in the main project urls.py file and configure the project routes correctly.
+
+11. TICKET CREATION FORM
+-----------------------
+Create a Django ModelForm named TicketForm for the Ticket model. Include the title, description, priority, and category fields. Add validation so that a title shorter than five characters is rejected with a clear error message.
+
+12. CREATE TICKET VIEW
+----------------------
+Create a ticket creation page at tickets/new/ using Django's generic CreateView. Assign the currently logged-in user as the ticket reporter automatically. Include CSRF protection and a Save button, and add a "+ New Ticket" link to the navigation bar.
+
+13. USER LOGIN AND LOGOUT
+-------------------------
+Implement Django's built-in login and logout functionality using the accounts/ URL prefix. Create the login template at templates/registration/login.html. Configure the login, login redirect, and logout redirect settings. When a user is logged in, display their username and a logout button in the navigation bar.
+
+14. LOGIN REQUIREMENTS
+----------------------
+Require users to log in before accessing any ticket pages. Use Django's authentication tools and ensure that anonymous users are redirected to the login page.
+
+15. TICKET EDITING AND PERMISSIONS
+----------------------------------
+Create a ticket editing page at tickets/<int:pk>/edit/ using Django's generic UpdateView and the TicketForm. Only the user who reported a ticket should be allowed to edit it. Return a 403 Forbidden response if another user tries to edit it, and display the edit link only to the ticket's reporter.
+
+16. USER INTERFACE IMPROVEMENTS
+-------------------------------
+Improve the visual design of the CampusFix pages using Bootstrap and custom CSS. Keep the interface clean, professional, responsive, and consistent across the navigation bar, login page, ticket list, ticket detail, and ticket form.
+
+17. OPENING DATABASE TABLES IN PGADMIN
+--------------------------------------
+Guide me step by step through opening my CampusFix PostgreSQL database in pgAdmin 4. Show me how to navigate to Servers, PostgreSQL, Databases, campusfix_db, Schemas, public, and Tables. Explain how to view the records in the tickets_category and tickets_ticket tables using View/Edit Data → All Rows.
+
+18. UNDERSTANDING POSTGRESQL DATABASE FILES
+-------------------------------------------
+Explain whether a PostgreSQL database appears as a separate file inside my Django project folder. Clarify the difference between PostgreSQL server storage and SQLite database files, and explain where the database connection details are configured in settings.py.
+
+19. GITIGNORE CONFIGURATION
+---------------------------
+Provide the correct .gitignore content for my Django project using PostgreSQL. Exclude the virtual environment, Python cache files, local environment files, IDE settings, operating-system files, and test-coverage files. Do not ignore Django migration files. Explain why a PostgreSQL database does not need a local database filename entry in .gitignore.
+
+20. REQUIREMENTS FILE
+---------------------
+Help me create and verify requirements.txt for my Django and PostgreSQL project using pip freeze. Explain how another person can install the project's dependencies from this file.
+
+21. INITIALIZE GIT
+------------------
+Guide me through initializing Git in my CampusFix project directory, setting the main branch, checking Git status, staging the project files, and creating a commit with a clear message.
+
+22. CONNECT THE PROJECT TO GITHUB
+---------------------------------
+Help me connect my local CampusFix project to my GitHub repository using the repository's HTTPS URL. Show me how to add the remote named origin and verify the connection using git remote -v.
+
+23. PUSH THE PROJECT TO GITHUB
+------------------------------
+Guide me through pushing my local main branch to the CampusFix GitHub repository. Explain how to complete browser authentication if GitHub requests it and how to verify that the project files appear in the repository after the push.
+
+24. GIT COMMITS FOR THE ASSESSMENT
+----------------------------------
+Help me meet the assessment requirement of at least three meaningful Git commits. Suggest clear commit messages that represent the completion of different project stages, and explain how to create additional commits when changes have been made.
+
+25. FINAL PROJECT SUBMISSION
+----------------------------
+Review my CampusFix project against the assessment requirements. Identify any missing tasks, verify the project structure and Git history, and guide me through creating a ZIP archive of the project without including the .venv directory.
+
+26. ASSESSMENT EXPLANATION
+--------------------------
+Explain all four tasks of my CampusFix Django assessment in simple language. For each task, describe what was required, which files and features were created, what has been completed, and what remains to be done.
+
+27. STEP-BY-STEP TROUBLESHOOTING
+-------------------------------
+When I share a terminal error, screenshot, or Django traceback, explain the cause in simple language and give me the exact commands or file changes needed to fix it. Provide instructions one step at a time and wait for me to share the result before moving to the next step.
+
+28. REVIEW MY CURRENT PROJECT STATUS
+------------------------------------
+Based on the files, commands, screenshots, and progress I have shared, tell me which assessment requirements have been completed and which still need attention. Do not assume a task is complete unless the available evidence confirms it.
+
+29. SECURITY BEFORE GITHUB PUSH
+-------------------------------
+Check my Django configuration for sensitive information before I push the project to GitHub. Explain how to keep the PostgreSQL password and Django SECRET_KEY out of a public repository by using environment variables and a local .env file, and make sure the .env file is excluded by .gitignore.
+
+30. EXPLAIN THE PROJECT FOR MY TEACHER
+--------------------------------------
+Prepare a simple and professional explanation of my CampusFix University IT Helpdesk System that I can use when presenting the project to my teacher. Explain its purpose, main features, Django implementation, PostgreSQL database, authentication, ticket permissions, and GitHub version control.
