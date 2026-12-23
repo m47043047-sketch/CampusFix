@@ -1,0 +1,22 @@
+
+# Query 1: Get all tickets with High priority
+
+from tickets.models import Ticket, Category
+
+high_priority_tickets = Ticket.objects.filter(priority='High')
+
+print("High Priority Tickets:")
+
+for ticket in high_priority_tickets:
+    print(ticket.title)
+
+
+# Query 2: Count all tickets in WiFi Issue category
+
+wifi_category = Category.objects.get(name='WiFi Issue')
+
+total_tickets = Ticket.objects.filter(
+    category=wifi_category
+).count()
+
+print("Total tickets in WiFi Issue category:", total_tickets)

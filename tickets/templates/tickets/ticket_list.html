@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>CampusFix - All Tickets</h2>
+
+<a href="{% url 'ticket_create' %}" class="btn btn-primary mb-3">
+    + Create New Ticket
+</a>
+
+{% for ticket in tickets %}
+
+<div class="card mb-3">
+    <div class="card-body">
+
+        <h5>
+            <a href="{{ ticket.get_absolute_url }}">
+                {{ ticket.title }}
+            </a>
+        </h5>
+
+        <p>
+            Priority: {{ ticket.priority }} <br>
+            Category: {{ ticket.category.name }} <br>
+            Reporter: {{ ticket.reporter.username }} <br>
+            Created: {{ ticket.created_at|date:"d M Y" }}
+        </p>
+
+    </div>
+</div>
+
+{% empty %}
+
+<p>No tickets yet.</p>
+
+{% endfor %}
+
+{% endblock %}
